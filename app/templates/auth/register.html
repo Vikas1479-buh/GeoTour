@@ -4,56 +4,92 @@
 
 {% block content %}
 
-<div class="container mt-5">
+<section class="hero">
 
-    <div class="row justify-content-center">
+<div class="container">
 
-        <div class="col-md-6">
+<div class="row justify-content-center">
 
-            <div class="card shadow">
+<div class="col-lg-6">
 
-                <div class="card-body">
+<div class="card shadow-lg">
 
-                    <h2 class="text-center mb-4">
-                        Register
-                    </h2>
+<div class="card-body p-5">
 
-                    <form>
+<h2 class="text-center mb-4">
 
-                        {{ form.hidden_tag() }}
+<i class="bi bi-person-plus-fill"></i>
 
-                        <div class="mb-3">
-                            {{ form.name.label(class="form-label") }}
-                            {{ form.name(class="form-control") }}
-                        </div>
+Create Account
 
-                        <div class="mb-3">
-                            {{ form.email.label(class="form-label") }}
-                            {{ form.email(class="form-control") }}
-                        </div>
+</h2>
 
-                        <div class="mb-3">
-                            {{ form.password.label(class="form-label") }}
-                            {{ form.password(class="form-control") }}
-                        </div>
+<form method="POST">
 
-                        <div class="mb-3">
-                            {{ form.confirm_password.label(class="form-label") }}
-                            {{ form.confirm_password(class="form-control") }}
-                        </div>
+{{ form.hidden_tag() }}
 
-                        {{ form.submit(class="btn btn-success w-100") }}
+<div class="mb-3">
 
-                    </form>
+{{ form.name.label(class="form-label") }}
 
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
+{{ form.name(class="form-control",placeholder="Full Name") }}
 
 </div>
+
+<div class="mb-3">
+
+{{ form.email.label(class="form-label") }}
+
+{{ form.email(class="form-control",placeholder="Email") }}
+
+</div>
+
+<div class="mb-3">
+
+{{ form.password.label(class="form-label") }}
+
+{{ form.password(class="form-control",placeholder="Password") }}
+
+</div>
+
+<div class="mb-3">
+
+{{ form.confirm_password.label(class="form-label") }}
+
+{{ form.confirm_password(class="form-control",placeholder="Confirm Password") }}
+
+</div>
+
+<div class="d-grid">
+
+{{ form.submit(class="btn btn-success btn-lg") }}
+
+</div>
+
+<div class="text-center mt-4">
+
+Already have an account?
+
+<a href="{{ url_for('auth.login') }}" class="auth-link">
+
+Login
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
 
 {% endblock %}

@@ -1,25 +1,22 @@
 {% extends "base.html" %}
 
-{% block title %}
-Dashboard
-{% endblock %}
+{% block title %}Dashboard{% endblock %}
 
 {% block content %}
 
-<div class="container mt-5">
+<section class="container-fluid mt-4">
 
-    <div class="text-center">
+    <div class="row g-4">
 
-        <h1 class="display-4">
-            🌍 Welcome to GeoTour
-        </h1>
+        {% include "dashboard/sidebar.html" %}
 
-        <p class="lead">
-            Smart Tourist Recommendation System
-        </p>
+        {% include "dashboard/map_section.html" %}
 
     </div>
 
-</div>
+    {% include "dashboard/tourist_list.html" %}
+    {% include "dashboard/loading.html" %}
+
+</section>
 
 {% endblock %}

@@ -1,3 +1,432 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
 body{
-    background:#f5f5f5;
+
+    min-height:100vh;
+
+    background:linear-gradient(
+        135deg,
+        #0f2027,
+        #203a43,
+        #2c5364
+    );
+
+    color:white;
+
+}
+
+.navbar{
+
+    backdrop-filter:blur(15px);
+
+    background:rgba(0,0,0,.4)!important;
+
+}
+
+.hero{
+
+    min-height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.glass{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:25px;
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    padding:40px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+    animation:fadeIn 1s ease;
+
+}
+
+.btn-primary{
+
+    border:none;
+
+    background:#00b894;
+
+}
+
+.btn-primary:hover{
+
+    background:#00997a;
+
+}
+
+.btn-success{
+
+    border:none;
+
+}
+
+.form-control{
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+.form-control:focus{
+
+    box-shadow:0 0 10px #00cec9;
+
+}
+
+.hero-title{
+
+    font-size:60px;
+
+    font-weight:700;
+
+}
+
+.hero-sub{
+
+    color:#ddd;
+
+    font-size:20px;
+
+}
+
+.travel-icon{
+
+    font-size:170px;
+
+    animation:float 3s ease-in-out infinite;
+
+}
+
+.card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:none;
+
+    border-radius:20px;
+
+    color:white;
+
+}
+
+.card input{
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    border:none;
+
+}
+
+.card input::placeholder{
+
+    color:#ddd;
+
+}
+
+.card label{
+
+    margin-bottom:5px;
+
+}
+
+.auth-link{
+
+    color:#00cec9;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+.auth-link:hover{
+
+    color:white;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==============================
+   Tourist Cards
+============================== */
+
+.tourist-card{
+
+    border-radius:20px;
+
+    transition:0.35s;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+}
+
+.tourist-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.tourist-card h4{
+
+    font-weight:700;
+
+    color:#00e6b8;
+
+}
+
+.tourist-card p{
+
+    margin-bottom:8px;
+
+}
+
+#placesContainer{
+
+    margin-top:30px;
+
+}
+
+#map{
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.leaflet-popup-content{
+
+    font-size:15px;
+
+    font-weight:600;
+
+}
+
+.badge{
+
+    font-size:13px;
+
+}
+
+/* ---------- Tourist Cards ---------- */
+
+.tourist-card{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border-radius:20px;
+
+padding:20px;
+
+height:100%;
+
+transition:.35s;
+
+border:1px solid rgba(255,255,255,.15);
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:space-between;
+
+}
+
+.tourist-card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 25px 45px rgba(0,0,0,.35);
+
+}
+
+.tourist-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:15px;
+
+}
+
+.tourist-header h4{
+
+font-size:22px;
+
+font-weight:700;
+
+color:#00f5b0;
+
+margin:0;
+
+}
+
+.tourist-body{
+
+color:#eee;
+
+margin-bottom:20px;
+
+}
+
+.tourist-footer{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.tourist-footer button{
+
+flex:1;
+
+}
+
+#placesContainer{
+
+margin-top:10px;
+
+}
+
+#map{
+
+border-radius:20px;
+
+overflow:hidden;
+
+box-shadow:0 20px 50px rgba(0,0,0,.3);
+
+}
+/* ===============================
+   Layer Fixes
+================================ */
+
+.navbar{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:9999;
+
+}
+
+.navbar .dropdown-menu{
+
+    z-index:10000;
+
+}
+
+.glass{
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+#map{
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+.leaflet-container{
+
+    z-index:1 !important;
+
+}
+
+.dropdown-menu{
+
+    border:none;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+
 }

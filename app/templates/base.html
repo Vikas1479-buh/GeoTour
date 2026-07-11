@@ -1,20 +1,211 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}GeoTour{% endblock %}</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
 </head>
+
 <body>
 
-    {% block content %}{% endblock %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<div class="container">
+
+<a class="navbar-brand fw-bold"
+href="{{ url_for('home') }}">
+
+🌍 GeoTour
+
+</a>
+
+<button
+class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div
+class="collapse navbar-collapse"
+id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+
+<a
+class="nav-link"
+href="{{ url_for('home') }}">
+
+Home
+
+</a>
+
+</li>
+
+{% if current_user.is_authenticated %}
+
+<li class="nav-item dropdown">
+
+<a
+class="nav-link dropdown-toggle"
+href="#"
+data-bs-toggle="dropdown">
+
+<i class="bi bi-person-circle"></i>
+
+{{ current_user.name }}
+
+</a>
+
+<ul class="dropdown-menu dropdown-menu-end">
+
+<li>
+
+<a
+class="dropdown-item"
+href="{{ url_for('dashboard') }}">
+
+Dashboard
+
+</a>
+
+</li>
+
+<li>
+
+<a
+class="dropdown-item text-danger"
+href="{{ url_for('auth.logout') }}">
+
+Logout
+
+</a>
+
+</li>
+
+</ul>
+
+</li>
+
+{% else %}
+
+<li class="nav-item">
+
+<a
+class="nav-link"
+href="{{ url_for('auth.login') }}">
+
+Login
+
+</a>
+
+</li>
+
+<li class="nav-item">
+
+<a
+class="btn btn-success ms-2"
+href="{{ url_for('auth.register') }}">
+
+Register
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<div class="container mt-3">
+
+{% with messages=get_flashed_messages(with_categories=true) %}
+
+{% if messages %}
+
+{% for category,message in messages %}
+
+<div class="alert alert-{{category}} alert-dismissible fade show">
+
+{{message}}
+
+<button
+class="btn-close"
+data-bs-dismiss="alert">
+
+</button>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+{% endwith %}
+
+</div>
+
+{% block content %}
+
+{% endblock %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- JS Modules -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- JS Modules -->
+
+<script src="{{ url_for('static', filename='js/globals.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/directions.js') }}"></script>
+
+<!-- LOAD FILTERS BEFORE TOURIST -->
+
+
+<script src="{{ url_for('static', filename='js/tourist.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/location.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+<script src="{{ url_for('static', filename='js/email.js') }}"></script>
+
 </body>
+
 </html>
-<link rel="stylesheet"
-href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> 
