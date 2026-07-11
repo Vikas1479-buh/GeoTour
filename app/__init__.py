@@ -4,6 +4,7 @@ from .config import Config
 from .extensions import db, migrate, login_manager
 from .models import User
 from .extensions import db, migrate, login_manager, bcrypt
+from app.auth import auth
 
 def create_app():
 
@@ -19,5 +20,7 @@ def create_app():
     @app.route("/")
     def home():
         return render_template("index.html")
+    
+    app.register_blueprint(auth)
 
     return app
