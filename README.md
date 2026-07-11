@@ -1,27 +1,30 @@
-# 🌍 GeoTour - Smart Tourist Guide
+# 🌍 GeoTour – Smart Tourist Guide
 
-GeoTour is a Flask-based web application that helps users discover nearby tourist attractions based on their current location. It provides an interactive map, route navigation, nearby place recommendations, and email sharing of tourist place details.
+GeoTour is a full-stack Flask web application that helps users discover nearby tourist attractions based on their current location. It provides an interactive map, nearby place recommendations, route information, Google Maps navigation, and email sharing of tourist place details.
+
+**🔗 Live Demo:** https://geotourvikh.onrender.com
 
 ---
 
-## 📌 Features
+# 📌 Features
 
 - 📍 Detect user's current location
-- 🗺 Interactive map using Leaflet.js
-- 🏛 Discover nearby tourist places
-- 📏 Select search radius (5 KM, 10 KM, 20 KM, 30 KM)
-- 🚗 Get driving route via Google Maps
-- ⏱ View estimated travel time and road distance
-- 📧 Email tourist place details
-- 🔐 User Registration & Login
-- 👤 Secure authentication using Flask-Login
-- ☁ Cloud PostgreSQL database (Supabase)
+- 🗺️ Interactive map using Leaflet.js & OpenStreetMap
+- 🏛️ Discover nearby tourist attractions
+- 📏 Search within 5 KM, 10 KM, 20 KM, and 30 KM radius
+- 🚗 View driving distance and estimated travel time
+- 🧭 Open navigation directly in Google Maps
+- 📧 Email tourist place details using Brevo
+- 🔐 Secure User Registration & Login
+- 🔒 Password hashing with Bcrypt
+- ☁️ Cloud PostgreSQL database using Supabase
+- 🌐 Fully deployed on Render
 
 ---
 
-## 🛠 Technologies Used
+# 🛠️ Tech Stack
 
-### Frontend
+## Frontend
 
 - HTML5
 - CSS3
@@ -30,30 +33,31 @@ GeoTour is a Flask-based web application that helps users discover nearby touris
 - Leaflet.js
 - OpenStreetMap
 
-### Backend
+## Backend
 
 - Python
 - Flask
 - Flask SQLAlchemy
 - Flask Login
 - Flask Migrate
-- Bcrypt
+- Flask Bcrypt
 
-### Database
+## Database
 
 - PostgreSQL
 - Supabase
 
-### APIs
+## APIs & Services
 
 - Geoapify Reverse Geocoding API
 - Geoapify Places API
 - Geoapify Routing API
-- Google Maps Directions
+- Google Maps
+- Brevo Transactional Email API
 
 ---
 
-## 📂 Project Structure
+# 📂 Project Structure
 
 ```
 GeoTour/
@@ -73,44 +77,44 @@ GeoTour/
 │   └── __init__.py
 │
 ├── migrations/
-├── .env
 ├── requirements.txt
 ├── run.py
-└── README.md
+├── README.md
+└── .env (Not Included)
 ```
 
 ---
 
-## ⚙ Installation
+# ⚙️ Installation
 
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/Vikas1479-buh/GeoTour.git
 cd GeoTour
 ```
 
-### Create Virtual Environment
+## Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate Virtual Environment
+## Activate Virtual Environment
 
-Windows
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-Linux / Mac
+### Linux / macOS
 
 ```bash
 source venv/bin/activate
 ```
 
-### Install Dependencies
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -118,31 +122,33 @@ pip install -r requirements.txt
 
 ---
 
-## Configure Environment Variables
+# 🔑 Configure Environment Variables
 
-Create a `.env` file.
+Create a `.env` file in the project root.
 
-```
+```env
 SECRET_KEY=your_secret_key
 
-DATABASE_URL=your_database_url
+DATABASE_URL=your_supabase_database_url
 
-EMAIL=your_email@gmail.com
+EMAIL=your_verified_email@gmail.com
 
-EMAIL_PASSWORD=your_app_password
+BREVO_API_KEY=your_brevo_api_key
 
 GEOAPIFY_API_KEY=your_geoapify_api_key
 ```
 
+> **Note:** `EMAIL_PASSWORD` is **not required** because GeoTour uses the **Brevo Transactional Email API**.
+
 ---
 
-## Run the Project
+# ▶️ Run the Project
 
 ```bash
 python run.py
 ```
 
-Open
+Open your browser and visit:
 
 ```
 http://127.0.0.1:5000
@@ -150,20 +156,22 @@ http://127.0.0.1:5000
 
 ---
 
-## Screens
+# 🖥️ Application Screens
 
 - Home Page
-- Login
-- Registration
+- User Registration
+- User Login
 - Dashboard
 - Current Location Detection
+- Interactive Leaflet Map
 - Nearby Tourist Places
-- Route Navigation
-- Email Sharing
+- Route Information
+- Google Maps Navigation
+- Email Tourist Place Details
 
 ---
 
-## Workflow
+# 🔄 Workflow
 
 ```
 User Login
@@ -178,41 +186,45 @@ Reverse Geocoding
 Nearby Tourist Places
       │
       ▼
-Interactive Map
+Display on Interactive Map
       │
       ▼
-View Route
+Route Distance & Travel Time
       │
       ▼
 Google Maps Navigation
       │
       ▼
-Email Tourist Details
+Email Tourist Place Details
 ```
 
 ---
 
-## Future Enhancements
+# 🚀 Future Enhancements
 
-- AI-based tourist recommendations
-- Hotel recommendations
-- Weather information
-- Nearby restaurants
-- Favorite places
-- Offline maps
-- Multi-language support
-- Voice navigation
+- 🤖 AI-based tourist recommendations
+- 🏨 Nearby hotel recommendations
+- 🍽️ Restaurant suggestions
+- 🌦️ Weather information
+- ❤️ Save favourite places
+- 📴 Offline map support
+- 🌍 Multi-language support
+- 🎙️ Voice-guided navigation
 
 ---
 
-## Developed By
+# 👨‍💻 Developed By
 
 **Vikas B U**
 
-Computer Science Engineering
+Bachelor of Engineering – Computer Science
 
 ---
 
-## License
+# 📜 License
 
 This project is developed for educational purposes.
+
+---
+
+## ⭐ If you like this project, consider giving it a Star on GitHub.
